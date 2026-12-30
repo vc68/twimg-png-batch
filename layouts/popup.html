@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+  <header>
+    <h1>twimg 原图批量下载</h1>
+    <p class="sub">pbs.twimg.com · 多路并发 · 不转码</p>
+  </header>
+
+  <section>
+    <div id="count" class="count">正在检测…</div>
+    <ul id="list" class="list"></ul>
+  </section>
+
+  <div class="opts">
+    <label><input type="checkbox" id="forceOrig" checked> 强制原始分辨率（name=orig）</label>
+    <label><input type="checkbox" id="closeTab" checked> 下载完成后关闭该标签页</label>
+    <label><input type="checkbox" id="onlyCurrent"> 只处理当前窗口</label>
+  </div>
+
+  <div class="actions">
+    <button id="startBtn" class="primary">开始下载</button>
+    <button id="stopBtn" disabled>停止</button>
+  </div>
+
+  <div id="progress" class="progress hidden">
+    <div class="bar"><i id="barFill"></i></div>
+    <span id="pText"></span>
+  </div>
+
+  <div id="result" class="result hidden"></div>
+
+  <p class="tip">直接下载服务器返回的原始文件，不再解码转码。快捷键 <b>Alt+Shift+P</b> 可直接触发，冲突的话去 <span class="mono">chrome://extensions/shortcuts</span> 改。</p>
+
+  <script src="../js/popup.js"></script>
+</body>
+</html>

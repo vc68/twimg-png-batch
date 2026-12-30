@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "twimg 原图批量下载",
+  "version": "2.0.0",
+  "description": "把 pbs.twimg.com 的图片标签页多路并发直接下载原图，不转码、不重新编码，下完自动关闭标签页。",
+  "permissions": [
+    "downloads",
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://pbs.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "action": {
+    "default_popup": "layouts/popup.html",
+    "default_title": "twimg 原图批量下载",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "run-batch": {
+      "description": "批量把所有 twimg 图片标签下载原图",
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      }
+    }
+  }
+}
